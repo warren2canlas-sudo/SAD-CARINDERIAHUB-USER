@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Methods - Carinderia Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background: #d62828;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    .tagline { font-size: 1rem; font-style: italic; }
+
+    .payment-section {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #d62828;
+    }
+
+    .method {
+      background: #fff4e6;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .method:hover {
+      transform: scale(1.02);
+      background: #ffe2cc;
+    }
+
+    .method img {
+      width: 70px;
+    }
+
+    /* BUTTON STYLES USING <a> */
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .primary-btn {
+      background: #d62828;
+      color: white;
+      border: none;
+      letter-spacing: 1px;
+    }
+
+    .primary-btn:hover {
+      background: #b71c1c;
+    }
+
+    .secondary-btn {
+      background: white;
+      color: #d62828;
+      border: 2px solid #d62828;
+    }
+
+    .secondary-btn:hover {
+      background: #ffd6d6;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .button-row a {
+      flex: 1;
+    }
+
+    /* UPGRADED UI */
+    .payment-section.upgraded {
+      border: 3px solid #d62828;
+      padding: 30px;
+      background: linear-gradient(to bottom, #fffdfc, #ffe9e4);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍴 Carinderia Hub</div>
+  <div class="tagline">Fast & Safe Payments</div>
+</header>
+
+<section class="payment-section upgraded">
+
+  <h2>Choose Your Payment Method</h2>
+
+  <div class="method">
+    <img src="https://via.placeholder.com/70" alt="GCash">
+    <div>
+      <h3>GCash</h3>
+      <p>Pay instantly using your GCash wallet.</p>
+    </div>
+  </div>
+
+  <div class="method">
+    <img src="https://via.placeholder.com/70" alt="Maya">
+    <div>
+      <h3>Maya</h3>
+      <p>Quick and secure payment via Maya.</p>
+    </div>
+  </div>
+
+  <div class="method">
+    <img src="https://via.placeholder.com/70" alt="COD">
+    <div>
+      <h3>Cash on Delivery</h3>
+      <p>Pay in cash when your food arrives.</p>
+    </div>
+  </div>
+
+  <!-- HYPERLINK BUTTONS -->
+
+  <a href="Chp.html" class="btn secondary-btn">⬅ Back to Home</a>
+
+
+        <div class="method">
+          <h1><label>Quantity:</label></h1>
+          <input type="number" class="quantity-input" value="1" min="1"
+        </div>
+
+  <div class="button-row">
+    <a href="Chp.html" class="btn primary-btn">PAY NOW!</a>
+    <a href="Chp.html" class="btn secondary-btn">Back to Cart</a>
+  </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carinderia PH</title>
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: #d62828;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    .tagline { font-size: 1rem; font-style: italic; }
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* LOGOUT BUTTON */
+    .logout-btn {
+      background: #fff;
+      color: #d62828;
+      border: 1px solid #fff;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .logout-btn:hover {
+      background: #b71c1c;
+      color: white;
+      border: 1px solid #b71c1c;
+    }
+
+    /* SEARCH BAR */
+    .search-bar {
+      text-align: center;
+      padding: 15px;
+      background: #fff;
+      border-bottom: 2px solid #eee;
+    }
+    .search-bar input {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 20px;
+    }
+
+    /* SECTIONS GENERAL */
+    section {
+      margin: 25px auto;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 1200px;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    /* FEATURED */
+    .featured { background: #fff4e6; }
+    .featured-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .featured-card {
+      flex: 1 1 250px;
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .featured-card:hover { transform: translateY(-5px); }
+    .featured-card img { width: 100%; border-radius: 10px; }
+
+    /* ORDER BUTTON */
+    .order-btn {
+      background: #d62828;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-top: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .order-btn:hover { background: #b71c1c; }
+
+    /* DAILY MEALS - GRID STYLE */
+    .daily { background: #eaf7ff; }
+    .daily .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .menu-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .menu-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* COMBO MEALS - LIST STYLE */
+    .combo { background: #fff0f6; }
+    .combo .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .combo-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+    .combo-card img { width: 120px; border-radius: 10px; }
+    .combo-card div { flex: 1; }
+
+    /* DRINKS & DESSERTS - 2 COLUMN STYLE */
+    .drinks { background: #f0fff4; }
+    .drinks .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media(max-width: 700px) {
+      .drinks .menu-grid { grid-template-columns: 1fr; }
+    }
+
+    /* CART */
+    aside.cart {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      width: 260px;
+      background: white;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .cart h2 { margin-bottom: 10px; }
+    .checkout-btn {
+      background: #d62828;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🍴 Carinderia PH</div>
+    <div class="tagline">Piliin ang masarap, Tikman and gusto   </div>
+    <div class="user">
+      👤 USER
+      <a href="Payment.html"><button class="logout-btn">Payment</button></a>
+      <a href="ChangePass.html"><button class="logout-btn">Change Password</button></a>
+      <a href="LC.html"><button class="logout-btn">Logout</button></a>
+    </div>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <input type="text" placeholder="🔍 Search for meals...">
+  </div>
+
+  <!-- FEATURED -->
+  <section class="featured">
+    <h2>⭐ Popular & New Meals</h2>
+    <div class="featured-grid">
+      <div class="featured-card">
+        <img src="lechon.jpg.jfif" alt="Lechon Kawali">
+        <h3>Lechon Kawali</h3>
+        <p>Crispy deep-fried pork belly, perfect with rice.</p>
+        <p><strong>₱80</strong></p>
+        <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="featured-card">
+        <img src="Sisig.jpg.jfif" alt="Sisig Special">
+        <h3>Sisig Special</h3>
+        <p>Signature sizzling pork sisig with calamansi & egg.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="featured-card">
+        <img src="Halo2.jpg.jfif" alt="Halo-Halo Supreme">
+        <h3>Halo-Halo Supreme</h3>
+        <p>Refreshing dessert with extra toppings and ube ice cream.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="featured-card">
+        <img src="KareR.jfif" alt="Kare-Kare">
+        <h3>Kare-Kare</h3>
+        <p>Rich peanut stew with oxtail and vegetables.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY -->
+  <section class="daily">
+    <h2>🍛 Daily Meals</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="Adobo.jpg.jfif" alt="Adobo">
+        <h3>Chicken Adobo</h3>
+        <p>Classic Filipino dish with soy sauce and vinegar.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="menu-card">
+        <img src="Sinigang.jpg.jfif" alt="Sinigang">
+        <h3>Pork Sinigang</h3>
+        <p>Sour tamarind soup with vegetables and pork.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="menu-card">
+        <img src="Bicol2jpg.jfif" alt="Bicol Express">
+        <h3>Bicol Express</h3>
+        <p>Spicy pork cooked in coconut milk and chilies.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="menu-card">
+        <img src="Tinola.jpg.jfif" alt="Tinola">
+        <h3>Chicken Tinola</h3>
+        <p>Ginger broth with chicken, papaya, and malunggay leaves.</p>
+        <p><strong>₱100</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMBO -->
+  <section class="combo">
+    <h2>🍱 Combo Meals</h2>
+    <div class="menu-list">
+      <div class="combo-card">
+        <img src="AdoboR.jfif" alt="Combo1">
+        <div>
+          <h3>Combo A</h3>
+          <p>Chicken Adobo + Rice + Iced Tea</p>
+          <p><strong>₱90</strong></p>
+           <a href="Payment.html" class="order-btn">OrderNow</a>
+        </div>
+      </div>
+      <div class="combo-card">
+        <img src="SinigangR.jfif" alt="Combo2">
+        <div>
+          <h3>Combo B</h3>
+          <p>Pork Sinigang + Rice + Softdrink</p>
+          <p><strong>₱100</strong></p>
+           <a href="Payment.html" class="order-btn">OrderNow</a>
+        </div>
+      </div>
+      <div class="combo-card">
+        <img src="BicolR.jfif" alt="Combo3">
+        <div>
+          <h3>Combo C</h3>
+          <p>Bicol Express + Rice + Gulaman</p>
+          <p><strong>₱110</strong></p>
+           <a href="Payment.html" class="order-btn">OrderNow</a>
+        </div>
+      </div>
+      <div class="combo-card">
+        <img src="KareR.jfif" alt="Combo4">
+        <div>
+          <h3>Combo D</h3>
+          <p>Kare-Kare + Rice + Iced Tea</p>
+          <p><strong>₱130</strong></p>
+           <a href="Payment.html" class="order-btn">OrderNow</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINKS -->
+  <section class="drinks">
+    <h2>🥤 Drinks & Desserts</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="Tea2.jfif" alt="Iced Tea">
+        <h3>Iced Tea</h3>
+        <p>Refreshing sweet iced tea.</p>
+        <p><strong>₱20</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="menu-card">
+        <img src="Halo2.jfif" alt="Halo Halo">
+        <h3>Halo-Halo</h3>
+        <p>Cold dessert with crushed ice and sweets.</p>
+        <p><strong>30</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="menu-card">
+        <img src="Mais2.jfif" alt="Mais Con Yelo">
+        <h3>Mais Con Yelo</h3>
+        <p>Shaved ice with sweet corn, milk, and sugar.</p>
+        <p><strong>₱30</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+      <div class="menu-card">
+        <img src="Buko2.jfif" alt="Buko Pandan">
+        <h3>Buko Pandan</h3>
+        <p>Coconut with pandan jelly in cream.</p>
+        <p><strong>50</strong></p>
+         <a href="Payment.html" class="order-btn">OrderNow</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <aside class="cart">
+    <h2>🛒 Your Cart</h2>
+    <ul class="cart-items">
+      <li>No items yet</li>
+    </ul>
+    <div class="cart-summary">
+      <p><strong>Total Orders:</strong> 0</p>
+      <p><strong>Total Cost:</strong> ₱0</p>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </aside>
+    </div>
+  </div>
+            
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
